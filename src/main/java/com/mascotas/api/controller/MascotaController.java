@@ -21,7 +21,14 @@ public class MascotaController {
     @GetMapping
     public ResponseEntity<List<MascotaDTO>> listar(@RequestParam(required = false) Boolean disponible){
 
-        return ResponseEntity.ok(service.listar(disponible));
+        List<MascotaDTO> mascotas = service.listar(disponible);
+
+        if (mascotas.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+
+        return ResponseEntity.ok(mascotas);
     }
+
 
 }

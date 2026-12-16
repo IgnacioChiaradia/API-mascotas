@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicLong;
 @Repository
 public class InMemoryMascotaRepository implements MascotaRepository{
 
-    //utilizo concurrentHashMap por si llegara a pasar el caso en el que dos personas quieren adoptar a una misma mascota
+    //utilizo concurrentHashMap por si llegara a pasar el caso en el que dos personas quieren adoptar a una misma mascota al mismo tiempo
     private final Map<Long, Mascota> mascotas = new ConcurrentHashMap<>();
     private final AtomicLong secuencia = new AtomicLong();
 
