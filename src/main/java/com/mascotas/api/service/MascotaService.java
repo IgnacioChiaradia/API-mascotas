@@ -1,5 +1,6 @@
 package com.mascotas.api.service;
 
+import com.mascotas.api.exception.MascotaNotFoundException;
 import com.mascotas.api.model.Mascota;
 import com.mascotas.api.model.MascotaDTO;
 import com.mascotas.api.model.RegistroMascotaDTO;
@@ -37,5 +38,10 @@ public class MascotaService {
         return MascotaDTO.fromEntity(mascotaRegistrada);
     }
 
-
+    public void borrarMascota(Long id){
+        boolean eliminada = repository.deleteById(id);
+        if(!eliminada){
+            throw new MascotaNotFoundException(id);
+        }
+    }
 }

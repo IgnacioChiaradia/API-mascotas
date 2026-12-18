@@ -38,4 +38,10 @@ public class MascotaController {
                 .toUri();
         return ResponseEntity.created(location).body(creada);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> borrar(@PathVariable Long id){
+        service.borrarMascota(id);
+        return ResponseEntity.noContent().build();
+    }
 }

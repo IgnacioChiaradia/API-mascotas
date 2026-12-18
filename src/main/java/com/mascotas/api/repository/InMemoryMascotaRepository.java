@@ -54,7 +54,7 @@ public class InMemoryMascotaRepository implements MascotaRepository{
     }
 
     @Override
-    public void deleteById(Long id) {
-
+    public boolean deleteById(Long id) {
+        return mascotas.remove(id) != null;
     }
 }
