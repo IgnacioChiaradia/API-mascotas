@@ -1,6 +1,8 @@
 package com.mascotas.api.service;
 
+import com.mascotas.api.model.Mascota;
 import com.mascotas.api.model.MascotaDTO;
+import com.mascotas.api.model.RegistroMascotaDTO;
 import com.mascotas.api.repository.MascotaRepository;
 import org.springframework.stereotype.Service;
 
@@ -28,6 +30,12 @@ public class MascotaService {
                 .toList();
     }
 
+    public MascotaDTO registrarMascota(RegistroMascotaDTO mascotaDTO) {
+        Mascota nuevaMascota = new Mascota(null, mascotaDTO.nombre(), mascotaDTO.tipoMascota(), mascotaDTO.edad(), Boolean.TRUE);
+
+        Mascota mascotaRegistrada = repository.save(nuevaMascota);
+        return MascotaDTO.fromEntity(mascotaRegistrada);
+    }
 
 
 }

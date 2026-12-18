@@ -17,7 +17,7 @@ public class InMemoryMascotaRepository implements MascotaRepository{
 
     //utilizo concurrentHashMap por si llegara a pasar el caso en el que dos personas quieren adoptar a una misma mascota al mismo tiempo
     private final Map<Long, Mascota> mascotas = new ConcurrentHashMap<>();
-    private final AtomicLong secuencia = new AtomicLong();
+    private final AtomicLong secuencia = new AtomicLong(3L);
 
     public InMemoryMascotaRepository() {
         mascotas.put(1L, new Mascota(1L, "Luna", new TipoMascota(1L, TipoMascotaEnum.PERRO.name()), 2, true));
@@ -36,12 +36,16 @@ public class InMemoryMascotaRepository implements MascotaRepository{
 
     @Override
     public Mascota save(Mascota mascota) {
-        return null;
+        if(mascota.getId() == null){
+            mascota.setId(secuencia.incrementAndGet());
+        }
+        mascotas.put(mascota.getId(), mascota);
+        return mascota;
     }
 
     @Override
     public Optional<Mascota> findById(Long id) {
-        return Optional.empty();
+        return Optional.ofNullable(mascotas.get(id));
     }
 
     @Override
