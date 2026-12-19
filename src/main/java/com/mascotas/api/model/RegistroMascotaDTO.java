@@ -9,8 +9,8 @@ public record RegistroMascotaDTO(
         @NotBlank(message = "El nombre es obligatorio")
         String nombre,
 
-        @NotNull(message = "El tipo de mascota es obligatorio")
-        TipoMascota tipoMascota,
+        @NotNull(message = "El ID del tipo de mascota es obligatorio")
+        Long tipoMascotaId,
 
         @NotNull(message = "La edad es obligatoria")
         @Min(value = 0, message = "La edad debe ser mayor a 0")
