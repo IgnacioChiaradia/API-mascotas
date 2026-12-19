@@ -1,11 +1,9 @@
 package com.mascotas.api.exception;
 
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatusCode;
-import org.springframework.http.ProblemDetail;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
@@ -18,7 +16,7 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
-    private static final String BASE_TYPE = "https://turnos-api.dev/errores/";
+    private static final String BASE_TYPE = "https://mascotas.com/errores/";
 
     /**
      * 400 Bad Request: Sobreescribo el manejo por defecto de @Valid para detallar
@@ -45,6 +43,15 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         problem.setProperty("timestamp", Instant.now());
 
         return handleExceptionInternal(ex, problem, headers, status, request);
+    }
+
+    @ExceptionHandler(MascotaNotFoundException.class)
+    public ProblemDetail mascotaNoEncontrada(MascotaNotFoundException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+                                problem.setTitle("Mascota no encontrada");
+                                problem.setType(URI.create(BASE_TYPE + "mascota-no-encontrada"));
+                                problem.setProperty("timestamp", Instant.now());
+        return problem;
     }
 
 }
