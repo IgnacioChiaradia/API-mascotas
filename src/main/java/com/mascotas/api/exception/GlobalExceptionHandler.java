@@ -48,10 +48,22 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(MascotaNotFoundException.class)
     public ProblemDetail mascotaNoEncontrada(MascotaNotFoundException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
-                                problem.setTitle("Mascota no encontrada");
-                                problem.setType(URI.create(BASE_TYPE + "mascota-no-encontrada"));
-                                problem.setProperty("timestamp", Instant.now());
+        problem.setTitle("Mascota no encontrada");
+        problem.setType(URI.create(BASE_TYPE + "mascota-no-encontrada"));
+        problem.setProperty("timestamp", Instant.now());
         return problem;
     }
 
+    /**
+     * 400 Bad Request: Cuando una regla de negocio o dato recibido no es válido
+     * (por ejemplo, un tipo de mascota inexistente).
+     */
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ProblemDetail handleIllegalArgument(IllegalArgumentException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        problem.setTitle("Argumento inválido");
+        problem.setType(URI.create(BASE_TYPE + "argumento-invalido"));
+        problem.setProperty("timestamp", Instant.now());
+        return problem;
+    }
 }
