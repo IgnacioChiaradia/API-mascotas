@@ -1,10 +1,10 @@
 package com.mascotas.api.service;
 
 import com.mascotas.api.exception.MascotaNotFoundException;
-import com.mascotas.api.model.Mascota;
-import com.mascotas.api.model.MascotaDTO;
-import com.mascotas.api.model.RegistroMascotaDTO;
+import com.mascotas.api.model.*;
+import com.mascotas.api.repository.InMemoryTipoMascotaRepository;
 import com.mascotas.api.repository.MascotaRepository;
+import com.mascotas.api.repository.TipoMascotaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,12 +12,16 @@ import java.util.List;
 @Service
 public class MascotaService {
 
-    private final MascotaRepository repository;
+    private final MascotaRepository mascotaRepository;
+    private final TipoMascotaRepository tipoMascotaRepository;
 
-    public MascotaService(MascotaRepository repository) {this.repository = repository; }
+    public MascotaService(MascotaRepository mascotaRepository, TipoMascotaRepository tipoMascotaRepository) {
+        this.mascotaRepository = mascotaRepository;
+        this.tipoMascotaRepository = tipoMascotaRepository;
+    }
 
     public List<MascotaDTO> listar() {
-        return repository.findAll().stream()
+        return mascotaRepository.findAll().stream()
                 .map(MascotaDTO::fromEntity)
                 .toList();
     }
@@ -26,22 +30,40 @@ public class MascotaService {
         if (disponible == null) {
             return listar();
         }
-        return repository.findByDisponible(disponible).stream()
+        return mascotaRepository.findByDisponible(disponible).stream()
                 .map(MascotaDTO::fromEntity)
                 .toList();
     }
 
-    public MascotaDTO registrarMascota(RegistroMascotaDTO mascotaDTO) {
-        Mascota nuevaMascota = new Mascota(null, mascotaDTO.nombre(), mascotaDTO.tipoMascota(), mascotaDTO.edad(), Boolean.TRUE);
+    public MascotaDTO registrarMascota(RegistroMascotaDTO registroMascotaDTO) {
+        TipoMascota tipoMascota = tipoMascotaRepository.findById(registroMascotaDTO.tipoMascotaId())
+                .orElseThrow(() -> new IllegalArgumentException("Tipo de mascota no válido"));
 
-        Mascota mascotaRegistrada = repository.save(nuevaMascota);
+        Mascota nuevaMascota = new Mascota(null, registroMascotaDTO.nombre(), tipoMascota, registroMascotaDTO.edad(), Boolean.TRUE);
+
+        Mascota mascotaRegistrada = mascotaRepository.save(nuevaMascota);
         return MascotaDTO.fromEntity(mascotaRegistrada);
     }
 
     public void borrarMascota(Long id){
-        boolean eliminada = repository.deleteById(id);
+        boolean eliminada = mascotaRepository.deleteById(id);
         if(!eliminada){
             throw new MascotaNotFoundException(id);
         }
+    }
+
+    public MascotaDTO actualizarMascota(Long id, ActualizarMascotaDTO actualizarMascotaDTO){
+        TipoMascota tipoMascota = tipoMascotaRepository.findById(actualizarMascotaDTO.tipoMascotaId())
+                .orElseThrow(() -> new IllegalArgumentException("Tipo de mascota no válido"));
+
+        return mascotaRepository.update(
+                id,
+                actualizarMascotaDTO.nombre(),
+                tipoMascota,
+                actualizarMascotaDTO.edad(),
+                actualizarMascotaDTO.disponible()
+        )
+                .map(MascotaDTO::fromEntity)
+                .orElseThrow(() -> new MascotaNotFoundException(id));
     }
 }

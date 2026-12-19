@@ -54,6 +54,18 @@ public class InMemoryMascotaRepository implements MascotaRepository{
     }
 
     @Override
+    public Optional<Mascota> update(Long id, String nombre, TipoMascota tipoMascota, Integer edad, Boolean disponible) {
+        Mascota actualizada = mascotas.computeIfPresent(id, (key, mascotas) -> {
+            mascotas.setNombre(nombre);
+            mascotas.setTipoMascota(tipoMascota);
+            mascotas.setEdad(edad);
+            mascotas.setDisponible(disponible);
+            return mascotas;
+        });
+        return Optional.ofNullable(actualizada);
+    }
+
+    @Override
     public boolean deleteById(Long id) {
         return mascotas.remove(id) != null;
     }

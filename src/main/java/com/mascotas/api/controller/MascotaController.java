@@ -1,5 +1,6 @@
 package com.mascotas.api.controller;
 
+import com.mascotas.api.model.ActualizarMascotaDTO;
 import com.mascotas.api.model.RegistroMascotaDTO;
 import com.mascotas.api.model.MascotaDTO;
 import com.mascotas.api.service.MascotaService;
@@ -43,5 +44,12 @@ public class MascotaController {
     public ResponseEntity<Void> borrar(@PathVariable Long id){
         service.borrarMascota(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<MascotaDTO> actualizar(
+            @PathVariable Long id,
+            @Valid @RequestBody ActualizarMascotaDTO request) {
+        return ResponseEntity.ok(service.actualizarMascota(id, request));
     }
 }
