@@ -2,7 +2,6 @@ package com.mascotas.api.service;
 
 import com.mascotas.api.exception.MascotaNotFoundException;
 import com.mascotas.api.model.*;
-import com.mascotas.api.repository.InMemoryTipoMascotaRepository;
 import com.mascotas.api.repository.MascotaRepository;
 import com.mascotas.api.repository.TipoMascotaRepository;
 import org.springframework.stereotype.Service;
