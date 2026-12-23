@@ -1,4 +1,4 @@
-package com.mascotas.api.model;
+package com.mascotas.api.model.dto;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;

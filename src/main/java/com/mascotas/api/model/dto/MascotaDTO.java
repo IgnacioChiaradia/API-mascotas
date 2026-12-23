@@ -1,4 +1,7 @@
-package com.mascotas.api.model;
+package com.mascotas.api.model.dto;
+
+import com.mascotas.api.model.entity.Mascota;
+import com.mascotas.api.model.entity.TipoMascota;
 
 public record MascotaDTO (
         Long id,

@@ -1,7 +1,11 @@
 package com.mascotas.api.service;
 
 import com.mascotas.api.exception.MascotaNotFoundException;
-import com.mascotas.api.model.*;
+import com.mascotas.api.model.dto.ActualizarMascotaDTO;
+import com.mascotas.api.model.dto.MascotaDTO;
+import com.mascotas.api.model.dto.RegistroMascotaDTO;
+import com.mascotas.api.model.entity.Mascota;
+import com.mascotas.api.model.entity.TipoMascota;
 import com.mascotas.api.repository.MascotaRepository;
 import com.mascotas.api.repository.TipoMascotaRepository;
 import org.springframework.stereotype.Service;

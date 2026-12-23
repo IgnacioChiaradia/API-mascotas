@@ -1,7 +1,7 @@
 package com.mascotas.api.repository;
 
-import com.mascotas.api.model.Mascota;
-import com.mascotas.api.model.TipoMascota;
+import com.mascotas.api.model.entity.Mascota;
+import com.mascotas.api.model.entity.TipoMascota;
 
 import java.util.List;
 import java.util.Optional;

@@ -1,4 +1,4 @@
-package com.mascotas.api.model;
+package com.mascotas.api.model.entity;
 
 public class Mascota{
     private Long id;

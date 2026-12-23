@@ -1,8 +1,8 @@
 package com.mascotas.api.controller;
 
-import com.mascotas.api.model.ActualizarMascotaDTO;
-import com.mascotas.api.model.RegistroMascotaDTO;
-import com.mascotas.api.model.MascotaDTO;
+import com.mascotas.api.model.dto.ActualizarMascotaDTO;
+import com.mascotas.api.model.dto.RegistroMascotaDTO;
+import com.mascotas.api.model.dto.MascotaDTO;
 import com.mascotas.api.service.MascotaService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
