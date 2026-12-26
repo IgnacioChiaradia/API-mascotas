@@ -4,7 +4,6 @@ import com.mascotas.api.model.dto.RegistrarUsuarioDTO;
 import com.mascotas.api.model.dto.UsuarioDTO;
 import com.mascotas.api.model.entity.Usuario;
 import com.mascotas.api.repository.InMemoryUsuarioRepository;
-import com.mascotas.api.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
 @Service
