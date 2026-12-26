@@ -1,10 +1,13 @@
 package com.mascotas.api.service;
 
+import com.mascotas.api.model.dto.MascotaDTO;
 import com.mascotas.api.model.dto.RegistrarUsuarioDTO;
 import com.mascotas.api.model.dto.UsuarioDTO;
 import com.mascotas.api.model.entity.Usuario;
 import com.mascotas.api.repository.InMemoryUsuarioRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class UsuarioService {
@@ -13,6 +16,12 @@ public class UsuarioService {
 
     public UsuarioService(InMemoryUsuarioRepository usuarioRepository) {
         this.repository = usuarioRepository;
+    }
+
+    public List<UsuarioDTO> listar(){
+        return repository.findAll().stream()
+                .map(UsuarioDTO::fromEntity)
+                .toList();
     }
 
     public UsuarioDTO registrarUsuario(RegistrarUsuarioDTO registrarUsuarioDTO){

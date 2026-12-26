@@ -3,6 +3,8 @@ package com.mascotas.api.repository;
 import com.mascotas.api.model.entity.Usuario;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -13,6 +15,9 @@ public class InMemoryUsuarioRepository implements UsuarioRepository {
 
     private final Map<Long, Usuario> usuarios = new ConcurrentHashMap<>();
     private final AtomicLong secuencia = new AtomicLong(0L);
+
+    @Override
+    public List<Usuario> findAll() { return new ArrayList<>(usuarios.values()); }
 
     @Override
     public Usuario save(Usuario usuario) {
