@@ -1,5 +1,6 @@
 package com.mascotas.api.service;
 
+import com.mascotas.api.exception.CorreoDuplicadoException;
 import com.mascotas.api.model.dto.RegistrarUsuarioDTO;
 import com.mascotas.api.model.dto.UsuarioDTO;
 import com.mascotas.api.model.entity.Usuario;
@@ -29,7 +30,7 @@ public class UsuarioService {
         String correoNormalizado = registrarUsuarioDTO.correoElectronico().trim().toLowerCase();
 
         if(repository.existByCorreoElectronico(correoNormalizado)){
-            throw new IllegalArgumentException("Ya existe un usuario registrado con ese correo electronico");
+            throw new CorreoDuplicadoException();
         }
 
         Usuario nuevoUsuario = new Usuario(null, registrarUsuarioDTO.nombre().trim(),
