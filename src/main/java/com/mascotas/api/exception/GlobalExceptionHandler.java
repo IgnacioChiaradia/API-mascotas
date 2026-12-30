@@ -66,4 +66,22 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         problem.setProperty("timestamp", Instant.now());
         return problem;
     }
+
+    @ExceptionHandler(UsuarioNotFoundException.class)
+    public ProblemDetail usuarioNoEncontrada(UsuarioNotFoundException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setTitle("Usuario no encontrado");
+        problem.setType(URI.create(BASE_TYPE + "usuario-no-encontrado"));
+        problem.setProperty("timestamp", Instant.now());
+        return problem;
+    }
+
+    @ExceptionHandler(MascotaNoDisponibleException.class)
+    public ProblemDetail handleMascotaNoDisponible(MascotaNoDisponibleException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        problem.setTitle("Mascota no disponible");
+        problem.setType(URI.create(BASE_TYPE + "mascota-no-disponible"));
+        problem.setProperty("timestamp", Instant.now());
+        return problem;
+    }
 }
