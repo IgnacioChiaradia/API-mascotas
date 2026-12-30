@@ -16,8 +16,6 @@ public interface MascotaRepository {
 
     Optional<Mascota> findById(Long id);
 
-    boolean existsById(Long id);
-
     Optional<Mascota> update(Long id, String nombre, TipoMascota tipoMascota, Integer edad, Boolean disponible);
 
     boolean deleteById(Long id);

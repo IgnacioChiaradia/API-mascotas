@@ -5,7 +5,6 @@ import com.mascotas.api.model.entity.TipoMascota;
 import com.mascotas.api.model.TipoMascotaEnum;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -47,11 +46,6 @@ public class InMemoryMascotaRepository implements MascotaRepository{
     @Override
     public Optional<Mascota> findById(Long id) {
         return Optional.ofNullable(mascotas.get(id));
-    }
-
-    @Override
-    public boolean existsById(Long id) {
-        return false;
     }
 
     @Override
