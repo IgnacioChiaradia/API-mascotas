@@ -20,9 +20,13 @@ public class InMemoryMascotaRepository implements MascotaRepository{
     private final AtomicLong secuencia = new AtomicLong(3L);
 
     public InMemoryMascotaRepository() {
-        mascotas.put(1L, new Mascota(1L, "Luna", new TipoMascota(1L, TipoMascotaEnum.PERRO.name()), 2, true));
-        mascotas.put(2L, new Mascota(2L, "Michi", new TipoMascota(2L, TipoMascotaEnum.GATO.name()), 1, false));
-        mascotas.put(3L, new Mascota(3L, "Rocky", new TipoMascota(3L, TipoMascotaEnum.PERRO.name()), 4, true));
+
+        TipoMascota perro = new TipoMascota(1L, TipoMascotaEnum.PERRO.name());
+        TipoMascota gato = new TipoMascota(2L, TipoMascotaEnum.GATO.name());
+
+        mascotas.put(1L, new Mascota(1L, "Luna", perro, 2, true));
+        mascotas.put(2L, new Mascota(2L, "Michi", gato, 1, false));
+        mascotas.put(3L, new Mascota(3L, "Rocky", perro, 4, true));
     }
 
     @Override
