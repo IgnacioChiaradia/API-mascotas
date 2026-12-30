@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
@@ -26,7 +27,7 @@ public class InMemoryMascotaRepository implements MascotaRepository{
     }
 
     @Override
-    public List<Mascota> findAll() { return new ArrayList<>(mascotas.values()); }
+    public List<Mascota> findAll() { return List.copyOf(mascotas.values()); }
 
     public List<Mascota> findByDisponible(Boolean disponible) {
         return mascotas.values().stream()
@@ -68,5 +69,20 @@ public class InMemoryMascotaRepository implements MascotaRepository{
     @Override
     public boolean deleteById(Long id) {
         return mascotas.remove(id) != null;
+    }
+
+    @Override
+    public boolean adoptarSiEstaDisponible(Long mascotaId) {
+        AtomicBoolean adoptada = new AtomicBoolean(false);
+
+        mascotas.computeIfPresent(mascotaId, (key, mascota) -> {
+           if(Boolean.TRUE.equals(mascota.getDisponible())){
+               mascota.setDisponible(false);
+               adoptada.set(true);
+           }
+           return mascota;
+        });
+
+        return adoptada.get();
     }
 }

@@ -21,4 +21,6 @@ public interface MascotaRepository {
     Optional<Mascota> update(Long id, String nombre, TipoMascota tipoMascota, Integer edad, Boolean disponible);
 
     boolean deleteById(Long id);
+
+    boolean adoptarSiEstaDisponible(Long mascotaId);
 }
