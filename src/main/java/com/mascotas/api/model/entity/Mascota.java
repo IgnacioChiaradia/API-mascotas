@@ -50,9 +50,7 @@ public class Mascota{
         this.edad = edad;
     }
 
-    public Boolean getDisponible() {
-        return disponible;
-    }
+    public Boolean getDisponible() { return disponible; }
 
     public void setDisponible(Boolean disponible) {
         this.disponible = disponible;
