@@ -84,4 +84,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         problem.setProperty("timestamp", Instant.now());
         return problem;
     }
+
+    @ExceptionHandler(CorreoDuplicadoException.class)
+    public ProblemDetail handleCorreoDuplicado(CorreoDuplicadoException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        problem.setTitle("El correo ya existe");
+        problem.setType(URI.create(BASE_TYPE + "correo-existe"));
+        problem.setProperty("timestamp", Instant.now());
+        return problem;
+    }
 }

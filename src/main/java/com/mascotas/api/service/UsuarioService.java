@@ -1,10 +1,10 @@
 package com.mascotas.api.service;
 
-import com.mascotas.api.model.dto.MascotaDTO;
+import com.mascotas.api.exception.CorreoDuplicadoException;
 import com.mascotas.api.model.dto.RegistrarUsuarioDTO;
 import com.mascotas.api.model.dto.UsuarioDTO;
 import com.mascotas.api.model.entity.Usuario;
-import com.mascotas.api.repository.InMemoryUsuarioRepository;
+import com.mascotas.api.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,14 +12,16 @@ import java.util.List;
 @Service
 public class UsuarioService {
 
-    private final InMemoryUsuarioRepository repository;
+    private final UsuarioRepository repository;
 
-    public UsuarioService(InMemoryUsuarioRepository usuarioRepository) {
+    public UsuarioService(UsuarioRepository usuarioRepository) {
         this.repository = usuarioRepository;
     }
 
     public List<UsuarioDTO> listar(){
-        return repository.findAll().stream()
+        return repository
+                .findAll()
+                .stream()
                 .map(UsuarioDTO::fromEntity)
                 .toList();
     }
@@ -28,7 +30,7 @@ public class UsuarioService {
         String correoNormalizado = registrarUsuarioDTO.correoElectronico().trim().toLowerCase();
 
         if(repository.existByCorreoElectronico(correoNormalizado)){
-            throw new IllegalArgumentException("Ya existe un usuario registrado con ese correo electronico");
+            throw new CorreoDuplicadoException();
         }
 
         Usuario nuevoUsuario = new Usuario(null, registrarUsuarioDTO.nombre().trim(),
