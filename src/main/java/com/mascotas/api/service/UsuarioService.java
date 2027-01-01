@@ -29,7 +29,7 @@ public class UsuarioService {
     public UsuarioDTO registrarUsuario(RegistrarUsuarioDTO registrarUsuarioDTO){
         String correoNormalizado = registrarUsuarioDTO.correoElectronico().trim().toLowerCase();
 
-        if(repository.existByCorreoElectronico(correoNormalizado)){
+        if(repository.existsByCorreoElectronico(correoNormalizado)){
             throw new CorreoDuplicadoException();
         }
 

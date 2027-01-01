@@ -58,7 +58,7 @@ class AdopcionServiceTest {
         // arrange
         when(mascotaRepository.findById(1L)).thenReturn(Optional.of(mascota));
         when(usuarioRepository.findById(2L)).thenReturn(Optional.of(usuario));
-        when(mascotaRepository.adoptarSiEstaDisponible(1L)).thenReturn(true);
+        when(mascotaRepository.adoptarSiEstaDisponible(1L)).thenReturn(1);
         when(adopcionRepository.save(any())).thenReturn(new Adopcion(20L, mascota, usuario, FECHA));
 
         // act
@@ -111,7 +111,7 @@ class AdopcionServiceTest {
         // arrange
         when(mascotaRepository.findById(1L)).thenReturn(Optional.of(mascota));
         when(usuarioRepository.findById(2L)).thenReturn(Optional.of(usuario));
-        when(mascotaRepository.adoptarSiEstaDisponible(1L)).thenReturn(false);
+        when(mascotaRepository.adoptarSiEstaDisponible(1L)).thenReturn(0);
 
         // act - assert
         assertThatThrownBy(() -> service.registrarAdopcion(1L, 2L))

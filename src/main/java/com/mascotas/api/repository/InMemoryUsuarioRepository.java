@@ -34,7 +34,7 @@ public class InMemoryUsuarioRepository implements UsuarioRepository {
     }
 
     @Override
-    public boolean existByCorreoElectronico(String correoElectronico) {
+    public boolean existsByCorreoElectronico(String correoElectronico) {
         return usuarios.values().stream()
                 .anyMatch(u -> u.getCorreoElectronico().equalsIgnoreCase(correoElectronico));
     }

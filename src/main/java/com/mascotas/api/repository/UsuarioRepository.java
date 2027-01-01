@@ -13,5 +13,5 @@ public interface UsuarioRepository {
 
     Optional<Usuario> findById(Long id);
 
-    boolean existByCorreoElectronico(String correoElectronico);
+    boolean existsByCorreoElectronico(String correoElectronico);
 }

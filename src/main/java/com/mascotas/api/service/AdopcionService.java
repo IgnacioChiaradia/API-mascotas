@@ -11,6 +11,7 @@ import com.mascotas.api.repository.AdopcionRepository;
 import com.mascotas.api.repository.MascotaRepository;
 import com.mascotas.api.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 
@@ -28,6 +29,7 @@ public class AdopcionService {
         this.adopcionRepository = adopcionRepository;
     }
 
+    @Transactional
     public AdopcionDTO registrarAdopcion(Long mascotaId, Long usuarioId) {
         Mascota mascota = mascotaRepository.findById(mascotaId)
                 .orElseThrow(() -> new MascotaNotFoundException(mascotaId));
@@ -35,8 +37,8 @@ public class AdopcionService {
         Usuario usuario = usuarioRepository.findById(usuarioId)
                 .orElseThrow(() -> new UsuarioNotFoundException(usuarioId));
 
-        boolean sePudoAdoptar = mascotaRepository.adoptarSiEstaDisponible(mascotaId);
-        if (!sePudoAdoptar) {
+        int mascotasAdoptadas = mascotaRepository.adoptarSiEstaDisponible(mascotaId);
+        if (mascotasAdoptadas == 0) {
             throw new MascotaNoDisponibleException();
         }
 

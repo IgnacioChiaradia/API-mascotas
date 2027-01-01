@@ -9,6 +9,7 @@ import com.mascotas.api.model.entity.TipoMascota;
 import com.mascotas.api.repository.MascotaRepository;
 import com.mascotas.api.repository.TipoMascotaRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -48,25 +49,27 @@ public class MascotaService {
         return MascotaDTO.fromEntity(mascotaRegistrada);
     }
 
+    @Transactional
     public void borrarMascota(Long id){
-        boolean eliminada = mascotaRepository.deleteById(id);
-        if(!eliminada){
-            throw new MascotaNotFoundException(id);
-        }
+        Mascota mascota = mascotaRepository.findById(id)
+                .orElseThrow(() -> new MascotaNotFoundException(id));
+        mascotaRepository.delete(mascota);
     }
 
+    @Transactional
     public MascotaDTO actualizarMascota(Long id, ActualizarMascotaDTO actualizarMascotaDTO){
         TipoMascota tipoMascota = tipoMascotaRepository.findById(actualizarMascotaDTO.tipoMascotaId())
                 .orElseThrow(() -> new IllegalArgumentException("Tipo de mascota no válido"));
 
-        return mascotaRepository.update(
-                id,
-                actualizarMascotaDTO.nombre(),
-                tipoMascota,
-                actualizarMascotaDTO.edad(),
-                actualizarMascotaDTO.disponible()
-        )
-                .map(MascotaDTO::fromEntity)
+        Mascota mascota = mascotaRepository.findById(id)
                 .orElseThrow(() -> new MascotaNotFoundException(id));
+
+        // Dentro de la transacción, JPA detecta estos cambios y los guarda al terminar
+        mascota.setNombre(actualizarMascotaDTO.nombre());
+        mascota.setTipoMascota(tipoMascota);
+        mascota.setEdad(actualizarMascotaDTO.edad());
+        mascota.setDisponible(actualizarMascotaDTO.disponible());
+
+        return MascotaDTO.fromEntity(mascota);
     }
 }
