@@ -1,10 +1,32 @@
 package com.mascotas.api.model.entity;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "mascotas")
 public class Mascota{
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false)
     private String nombre;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "tipo_mascota_id", nullable = false)
     private TipoMascota tipoMascota;
+
+    @Column(nullable = false)
     private Integer edad;
+
+    @Column(nullable = false)
     private Boolean disponible;
 
     protected Mascota() {
