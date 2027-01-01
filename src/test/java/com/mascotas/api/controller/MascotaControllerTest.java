@@ -12,6 +12,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -237,6 +238,18 @@ class MascotaControllerTest {
                 .andExpect(status().isNoContent());
 
         verify(service).borrarMascota(5L);
+    }
+
+    @Test
+    @DisplayName("DELETE /api/mascotas/{id} responde 409 si la mascota tiene adopciones")
+    void debe_responder_409_al_borrar_mascota_con_adopciones() throws Exception {
+        // arrange
+        doThrow(new DataIntegrityViolationException("fk")).when(service).borrarMascota(5L);
+
+        // act - assert
+        mockMvc.perform(delete("/api/mascotas/{id}", 5))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.title").value("Conflicto de datos"));
     }
 
     @Test

@@ -1,5 +1,6 @@
 package com.mascotas.api.exception;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.*;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -81,6 +82,20 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
         problem.setTitle("Mascota no disponible");
         problem.setType(URI.create(BASE_TYPE + "mascota-no-disponible"));
+        problem.setProperty("timestamp", Instant.now());
+        return problem;
+    }
+
+    /**
+     * 409 Conflict: la base de datos rechaza la operación por una restricción
+     * (por ejemplo, borrar una mascota que tiene adopciones registradas).
+     */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ProblemDetail handleIntegridadDeDatos(DataIntegrityViolationException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
+                "La operación entra en conflicto con otros datos registrados");
+        problem.setTitle("Conflicto de datos");
+        problem.setType(URI.create(BASE_TYPE + "conflicto-de-datos"));
         problem.setProperty("timestamp", Instant.now());
         return problem;
     }
