@@ -30,7 +30,7 @@ class UsuarioServiceTest {
     void usuario_no_se_guarda_por_correo_existe() {
         // arrange
         RegistrarUsuarioDTO request = new RegistrarUsuarioDTO("algun nombre", " AlgunCorreo@algundominio.com ", "123456");
-        when(repository.existByCorreoElectronico("alguncorreo@algundominio.com"))
+        when(repository.existsByCorreoElectronico("alguncorreo@algundominio.com"))
                 .thenReturn(true);
 
         // act - assert

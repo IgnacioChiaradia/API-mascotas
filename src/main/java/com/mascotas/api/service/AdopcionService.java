@@ -35,8 +35,8 @@ public class AdopcionService {
         Usuario usuario = usuarioRepository.findById(usuarioId)
                 .orElseThrow(() -> new UsuarioNotFoundException(usuarioId));
 
-        boolean sePudoAdoptar = mascotaRepository.adoptarSiEstaDisponible(mascotaId);
-        if (!sePudoAdoptar) {
+        int mascotasAdoptadas = mascotaRepository.adoptarSiEstaDisponible(mascotaId);
+        if (mascotasAdoptadas == 0) {
             throw new MascotaNoDisponibleException();
         }
 

@@ -23,7 +23,6 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
@@ -121,14 +120,17 @@ class MascotaServiceTest {
     void actualiza_la_mascota() {
         // arrange
         when(tipoMascotaRepository.findById(2L)).thenReturn(Optional.of(perro));
-        when(mascotaRepository.update(5L, "Rocky", perro, 4, false))
-                .thenReturn(Optional.of(new Mascota(5L, "Rocky", perro, 4, false)));
+        TipoMascota gato = new TipoMascota(1L, TipoMascotaEnum.GATO.name());
+        Mascota mascota = new Mascota(5L, "Michi", gato, 1, true);
+        when(mascotaRepository.findById(5L)).thenReturn(Optional.of(mascota));
 
         // act
         MascotaDTO resultado = service.actualizarMascota(5L, new ActualizarMascotaDTO("Rocky", 2L, 4, false));
 
         // assert
-        assertThat(resultado).isEqualTo(new MascotaDTO(5L, "Rocky", perro, 4, false));
+        MascotaDTO esperada = new MascotaDTO(5L, "Rocky", perro, 4, false);
+        assertThat(resultado).isEqualTo(esperada);
+        assertThat(MascotaDTO.fromEntity(mascota)).isEqualTo(esperada);
     }
 
     @Test
@@ -149,7 +151,7 @@ class MascotaServiceTest {
     void falla_al_actualizar_una_mascota_inexistente() {
         // arrange
         when(tipoMascotaRepository.findById(2L)).thenReturn(Optional.of(perro));
-        when(mascotaRepository.update(99L, "Rocky", perro, 4, false)).thenReturn(Optional.empty());
+        when(mascotaRepository.findById(99L)).thenReturn(Optional.empty());
 
         // act - assert
         assertThatThrownBy(() -> service.actualizarMascota(99L, new ActualizarMascotaDTO("Rocky", 2L, 4, false)))
@@ -157,25 +159,30 @@ class MascotaServiceTest {
     }
 
     @Test
-    @DisplayName("borra una mascota existente sin lanzar error")
+    @DisplayName("borra una mascota existente")
     void borra_una_mascota_existente() {
         // arrange
-        when(mascotaRepository.deleteById(5L)).thenReturn(true);
+        Mascota mascota = new Mascota(5L, "Rocky", perro, 4, true);
+        when(mascotaRepository.findById(5L)).thenReturn(Optional.of(mascota));
 
-        // act - assert
-        assertThatCode(() -> service.borrarMascota(5L)).doesNotThrowAnyException();
-        verify(mascotaRepository).deleteById(5L);
+        // act
+        service.borrarMascota(5L);
+
+        // assert
+        verify(mascotaRepository).delete(mascota);
     }
 
     @Test
     @DisplayName("falla al borrar una mascota que no existe")
     void falla_al_borrar_una_mascota_inexistente() {
         // arrange
-        when(mascotaRepository.deleteById(99L)).thenReturn(false);
+        when(mascotaRepository.findById(99L)).thenReturn(Optional.empty());
 
         // act - assert
         assertThatThrownBy(() -> service.borrarMascota(99L))
                 .isInstanceOf(MascotaNotFoundException.class);
+
+        verify(mascotaRepository, never()).delete(any());
     }
 
 }

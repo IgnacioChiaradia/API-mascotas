@@ -49,24 +49,23 @@ public class MascotaService {
     }
 
     public void borrarMascota(Long id){
-        boolean eliminada = mascotaRepository.deleteById(id);
-        if(!eliminada){
-            throw new MascotaNotFoundException(id);
-        }
+        Mascota mascota = mascotaRepository.findById(id)
+                .orElseThrow(() -> new MascotaNotFoundException(id));
+        mascotaRepository.delete(mascota);
     }
 
     public MascotaDTO actualizarMascota(Long id, ActualizarMascotaDTO actualizarMascotaDTO){
         TipoMascota tipoMascota = tipoMascotaRepository.findById(actualizarMascotaDTO.tipoMascotaId())
                 .orElseThrow(() -> new IllegalArgumentException("Tipo de mascota no válido"));
 
-        return mascotaRepository.update(
-                id,
-                actualizarMascotaDTO.nombre(),
-                tipoMascota,
-                actualizarMascotaDTO.edad(),
-                actualizarMascotaDTO.disponible()
-        )
-                .map(MascotaDTO::fromEntity)
+        Mascota mascota = mascotaRepository.findById(id)
                 .orElseThrow(() -> new MascotaNotFoundException(id));
+
+        mascota.setNombre(actualizarMascotaDTO.nombre());
+        mascota.setTipoMascota(tipoMascota);
+        mascota.setEdad(actualizarMascotaDTO.edad());
+        mascota.setDisponible(actualizarMascotaDTO.disponible());
+
+        return MascotaDTO.fromEntity(mascota);
     }
 }
